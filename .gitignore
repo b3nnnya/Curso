@@ -1,0 +1,11 @@
+*.class
+*.jar
+*.war
+*.ear
+
+# Directorios de IDEs y build
+.idea/
+.vscode/
+bin/
+out/
+build/

@@ -1,0 +1,47 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Alumno {
+    - nombre: String
+    - apellido: String
+    - matricula: String
+    - edad: int
+    + Alumno()
+    + Alumno(nombre: String, apellido: String, matricula: String, edad: int)
+    + getNombre(): String
+    + setNombre(nombre: String): void
+    + getApellido(): String
+    + setApellido(apellido: String): void
+    + getMatricula(): String
+    + setMatricula(matricula: String): void
+    + getEdad(): int
+    + setEdad(edad: int): void
+    + toString(): String
+}
+
+class Curso {
+    - nombre: String
+    - codigo: String
+    - alumnos: ArrayList<Alumno>
+    + Curso()
+    + Curso(nombre: String, codigo: String)
+    + getNombre(): String
+    + setNombre(nombre: String): void
+    + getCodigo(): String
+    + setCodigo(codigo: String): void
+    + getAlumnos(): ArrayList<Alumno>
+    + agregarAlumno(nuevoAlumno: Alumno): boolean
+    + eliminarAlumno(matricula: String): boolean
+    + perteneceAlCurso(matricula: String): boolean
+    + toString(): String
+}
+
+class Main {
+    + main(args: String[]): void
+}
+
+Curso "1" *-- "0..*" Alumno : contiene >
+Main ..> Curso : usa
+Main ..> Alumno : usa
+
+@enduml
